@@ -1,35 +1,84 @@
-# CarePoint – Healthcare Appointment Website
+# Medical Appointment Booking
 
-CarePoint is a simple, responsive healthcare website interface designed to help visitors find appointment-related information and access their accounts.
+**Medical Appointment Booking** is a React-based healthcare appointment interface branded as CarePoint. It helps patients discover doctors, review specialties, request appointments, manage basic profile details, and submit feedback.
 
-## Project Overview
+## Project overview
 
-The project focuses on a clean and user-friendly healthcare website experience. The interface includes:
+The application includes:
+- Doctor search by name, specialty, and location.
+- Appointment request forms.
+- Patient registration and login interfaces.
+- Profile viewing and editing.
+- Application-wide notifications.
+- Patient review submission.
 
-- A navigation bar with Home, Appointments, Login, and Sign Up links.
-- A Login form with Email Address and Password fields.
-- A Sign Up form for account registration, including role and personal information fields.
-- Responsive layouts for desktop and mobile screens.
+## Technology stack
 
-## Technologies Used
+- React 18
+- Vite 5
+- JavaScript (ES modules)
+- CSS3
+- Redux Toolkit and React Redux (included for state-management exercises)
 
-- HTML5 for page structure.
-- CSS3 for styling and responsive layouts.
+## Prerequisites
 
-## Project Setup
+- Node.js 18 or later
+- npm (included with Node.js)
+- Git
 
-This is a front-end HTML and CSS project. No package installation or backend server is required to preview the pages.
+## Setup instructions
 
-1. Download or clone this repository:
-   `git clone https://github.com/MuhammadUmerMahar/Project-name-details.git`
-2. Open the project folder in Visual Studio Code or another code editor.
-3. Open the relevant HTML file in a web browser (for example, `navbar.html` or `login.html`).
-4. Keep each HTML file and its linked CSS file in the same folder, unless the stylesheet link specifies another path.
+1. Clone the repository:
 
-## Running the Project
+   ```bash
+   git clone https://github.com/MuhammadUmerMahar/med_appt.git
+   ```
 
-You can open an HTML file directly in Google Chrome, Microsoft Edge, or Firefox. For a convenient development workflow, open the folder in Visual Studio Code and use the Live Server extension.
+2. Open the project directory:
+
+   ```bash
+   cd med_appt
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL printed by Vite (normally `http://localhost:5173`) in your browser.
+
+## Production build
+
+Create an optimized production build with:
+
+```bash
+npm run build
+```
+
+Vite writes the generated frontend assets to the configured build output directory.
+
+## Project structure
+
+- `App.jsx` — main application composition and page-level UI.
+- `main.jsx` — React application entry point.
+- `Navbar.jsx` — navigation and logout control.
+- `FindDoctorSearch.jsx` — doctor search and specialty filters.
+- `Sign_Up.jsx` — user registration form.
+- `Login.jsx` — user login form.
+- `AppointmentForm.jsx` — full appointment form.
+- `AppointmentFormIC.jsx` — name and phone-only appointment form.
+- `GiveReviews.jsx` — review form and submission state.
+- `ProfileCard.jsx` — profile display and editing form.
+- `Notification.jsx` — shared notification provider and component.
+- `App.css` — application styling.
 
 ## Notes
 
-This repository's README describes the CarePoint interface and its basic setup. The HTML and CSS files must be present in the repository for others to run the corresponding pages.
+This repository is an educational project. Connect the frontend to a configured backend API before using registration, authentication, or appointment submission with real user data. Never commit real credentials, API secrets, or private patient information.
