@@ -29,7 +29,7 @@ export default async function handler(req, res) {
     const cleanEmail =
       typeof email === "string" ? email.trim().toLowerCase() : "";
 
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(cleanEmail)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       return send(res, 400, { error: "Please provide a valid email address." });
     }
     if (typeof password !== "string" || password.length < 8 || password.length > 200) {
