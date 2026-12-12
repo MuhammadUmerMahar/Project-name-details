@@ -26,3 +26,34 @@ body {
     background: rgba(0, 0, 0, 0.45);
     border-radius: 12px;
 }
+
+/* Application-wide notification styles */
+.app-notification {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: min(26rem, calc(100vw - 2.5rem));
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.65rem;
+  color: #fff;
+  background: #2563eb;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font: inherit;
+}
+.app-notification--success { background: #15803d; }
+.app-notification--error { background: #b91c1c; }
+.app-notification--warning { background: #b45309; }
+.app-notification button {
+  border: 0;
+  padding: 0 0.2rem;
+  color: inherit;
+  background: transparent;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
