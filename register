@@ -1,0 +1,17 @@
+Task 16 — User Registration cURL Command and Output
+
+cURL command:
+curl.exe -i -X POST "https://carepoint-healthcare-app.vercel.app/api/register" -H "Content-Type: application/json" -H "Accept: application/json" -d "{\"role\":\"Patient\",\"name\":\"Coursera Test User\",\"email\":\"carepoint.task16.20261212@example.com\",\"phone\":\"03000000000\",\"password\":\"CarePointDemo#2026\"}"
+
+Output:
+HTTP/1.1 201 Created
+Cache-Control: public, max-age=0, must-revalidate
+Content-Length: 206
+Content-Type: application/json
+Date: Sat, 12 Dec 2026 18:03:25 GMT
+Server: Vercel
+Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+X-Vercel-Cache: MISS
+X-Vercel-Id: sin1::iad1::9xglt-1797098604418-bf77b9fef273
+
+{"message":"User registered successfully.","user":{"role":"Patient","name":"Coursera Test User","email":"carepoint.task16.20261212@example.com","phone":"03000000000","createdAt":"2026-12-12T18:03:25.016Z"}}
