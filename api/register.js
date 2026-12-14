@@ -7,16 +7,37 @@ import {
 import { promisify } from "node:util";
 
 const scrypt = promisify(scryptCallback);
+const allowedOrigins = new Set([
+  "http://localhost:5173",
+  "https://carepoint-medical-appointment-booking-ai1zudq22.vercel.app",
+]);
+
+function setCors(req, res) {
+  const origin = req.headers.origin;
+
+  if (origin && allowedOrigins.has(origin)) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+  }
+
+  res.setHeader("Vary", "Origin");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept");
+  res.setHeader("Access-Control-Max-Age", "86400");
+}
 
 function send(res, status, payload) {
   res.status(status).setHeader("Content-Type", "application/json");
   return res.end(JSON.stringify(payload));
 }
-
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    return send(res, 405, { error: "Method not allowed. Use POST." });
+  setCors(req, res);
+
+  if (req.method === "OPTIONS") {
+    return res.status(204).end();
+  }
+
+if (req.method !== "POST") {
+  res.setHeader("Allow", "POST");    return send(res, 405, { error: "Method not allowed. Use POST." });
   }
 
   if (!process.env.BLOB_READ_WRITE_TOKEN) {

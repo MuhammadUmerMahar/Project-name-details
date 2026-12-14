@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 
-// Connect this URL to the registration endpoint provided by your backend.
-// For a deployed backend, replace it with the full API URL.
-const REGISTER_API_URL = "/api/register";
+const REGISTER_API_URL =
+  "https://carepoint-healthcare-app.vercel.app/api/register";
 
 export default function Sign_Up() {
   const [formData, setFormData] = useState({
@@ -12,6 +11,7 @@ export default function Sign_Up() {
     phone: "",
     password: "",
   });
+
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -26,7 +26,6 @@ export default function Sign_Up() {
     setLoading(true);
 
     try {
-      // Invoke the registration API to create a new user account.
       const response = await fetch(REGISTER_API_URL, {
         method: "POST",
         headers: {
@@ -40,11 +39,16 @@ export default function Sign_Up() {
 
       if (!response.ok) {
         throw new Error(
-          result.message || result.error || "Registration failed. Please try again."
+          result.message ||
+            result.error ||
+            "Registration failed. Please try again."
         );
       }
 
-      setMessage(result.message || "Your account has been registered successfully.");
+      setMessage(
+        result.message || "Your account has been registered successfully."
+      );
+
       setFormData({
         role: "Patient",
         name: "",

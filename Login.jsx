@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 // Replace this path with the actual login endpoint provided by your backend.
-const LOGIN_API_URL = "/api/login";
+const LOGIN_API_URL = "https://carepoint-healthcare-app.vercel.app/api/login";
 
 export default function Login() {
   const [formData, setFormData] = useState({
