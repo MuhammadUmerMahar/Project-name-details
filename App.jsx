@@ -7,6 +7,7 @@ import GiveReviews from "./GiveReviews";
 import ProfileCard from "./ProfileCard";
 import Login from "./Login";
 import Sign_Up from "./Sign_Up";
+import Dashboard from "./Dashboard";
 import AboutUs from "./AboutUs";
 import { NotificationProvider, useNotification } from "./Notification";
 
@@ -22,15 +23,32 @@ function CarePointContent() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const handleLogin = (loggedInUser) => {
+    setUser(loggedInUser);
+    navigate("dashboard");
+    showNotification("Welcome to CarePoint, " + loggedInUser.name + "!", "success");
+  };
+
+  const handleSignup = () => {
+    navigate("login");
+    showNotification("Account created successfully. Please log in.", "success");
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    showNotification("You have logged out.", "info");
+    navigate("home");
+  };
+
   const handleAppointment = (details) => {
-    showNotification(`Appointment request received for ${details.name}.`, "success");
+    showNotification("Appointment request received for " + details.name + ".", "success");
     setSelectedDoctor(null);
     setPage("home");
   };
 
   return (
     <div className="carepoint-app">
-      <Navbar user={user} onLogout={() => { setUser(null); showNotification("You have logged out.", "info"); }} onNavigate={navigate} />
+      <Navbar user={user} onLogout={handleLogout} onNavigate={navigate} />
       <main className="page-shell">
         {page === "home" && (
           <>
@@ -44,25 +62,40 @@ function CarePointContent() {
               <h2>Find the right doctor</h2>
               <FindDoctorSearch onSelectDoctor={(doctor) => { setSelectedDoctor(doctor); setPage("appointments"); }} />
             </section>
-            <section className="content-section">
-              <AboutUs />
-            </section>
+            <section className="content-section"><AboutUs /></section>
             <section className="content-section">
               <GiveReviews onSubmit={() => showNotification("Thank you for sharing your review.", "success")} />
             </section>
           </>
         )}
+        {page === "dashboard" && user && <Dashboard user={user} onNavigate={navigate} />}
         {page === "appointments" && (
           <section className="content-section narrow">
             <h1>Book an Appointment</h1>
             {selectedDoctor && <p className="selected-doctor">Selected doctor: <strong>{selectedDoctor.name}</strong> — {selectedDoctor.specialty}</p>}
             <AppointmentFormIC onSubmit={handleAppointment} />
-            <button className="text-button" onClick={() => setPage("home")}>Back to home</button>
+            <button className="text-button" onClick={() => navigate(user ? "dashboard" : "home")}>Back</button>
           </section>
         )}
-        {page === "login" && <section className="content-section narrow"><Login /></section>}
-        {page === "signup" && <section className="content-section narrow"><Sign_Up /></section>}
-        {page === "profile" && <section className="content-section"><ProfileCard profile={user || undefined} onSave={(profile) => { setUser(profile); showNotification("Profile updated.", "success"); }} /></section>}
+        {page === "login" && <section className="content-section narrow"><Login onLogin={handleLogin} /></section>}
+        {page === "signup" && <section className="content-section narrow"><Sign_Up onSignup={handleSignup} /></section>}
+        {page === "profile" && user && (
+          <section className="content-section">
+            <ProfileCard
+              profile={{ ...user, specialty: user.role }}
+              onSave={(profile) => {
+                setUser((current) => ({ ...current, ...profile, role: profile.specialty }));
+                showNotification("Profile updated for this session.", "success");
+              }}
+            />
+          </section>
+        )}
+        {!["home", "dashboard", "appointments", "login", "signup", "profile"].includes(page) && (
+          <section className="content-section narrow">
+            <h1>Page not found</h1>
+            <button className="primary-button" onClick={() => navigate(user ? "dashboard" : "home")}>Go back</button>
+          </section>
+        )}
       </main>
       <footer className="site-footer">© {new Date().getFullYear()} CarePoint. Healthcare made easier.</footer>
     </div>
